@@ -1,87 +1,95 @@
-# SLA Breach Predictor - ML Operations Dashboard
+# 🎯 SLA Breach Predictor - Premium Operational Dashboard
 
-A premium, highly interactive machine learning web application built to predict **SLA (Service Level Agreement) breach risks** for IT support tickets in real-time. It features a high-performance **FastAPI backend**, an explainable **Random Forest classifier**, and a stunning **dark glassmorphic UI dashboard** styled with custom Vanilla CSS and interactive **Chart.js** visualizations.
-
----
-
-## Key Features
-*   🎯 **Real-time Inference**: Enter ticket attributes (Priority, Team, Historical Breach Rate, Open Hours) to instantly compute breach probabilities.
-*   📊 **Visual ML Explainability**: Horizontal bar charts displaying relative feature weights and a styled interactive Confusion Matrix.
-*   📈 **Validation Datatable**: Fully searchable/filterable list of model outputs vs. true historical outcomes.
-*   ⚡ **Pipeline Automation Deck**: Triggers dataset regeneration and model retraining directly from the UI with console stdout logging.
+An end-to-end Machine Learning Operations (MLOps) pipeline and interactive dashboard designed to predict Service Level Agreement (SLA) breach risks for IT service tickets in real time. Powered by a **FastAPI backend** and a premium, responsive **glassmorphic frontend** (HTML5, Vanilla CSS, Vanilla JS, and Chart.js).
 
 ---
 
-## Getting Started: Run it in 5 Simple Steps
+## 🚀 Key Features
 
-Follow these instructions to clone the project, install dependencies, train the model, and launch the web server on your local machine.
+*   **Interactive SLA Breach Simulator**: Enter custom ticket priorities, assigned support teams, historical breach rates, and open hours to compute breach probabilities instantly.
+*   **Dynamic Visual Gauge**: An animated, color-shifting circular gauge that visually rates risk levels from **Low** (Safe Green) to **Critical** (Warning Crimson).
+*   **Model Explainability & Insights**: Interactive **Chart.js** bar charts displaying Scikit-learn feature importances and a structured Confusion Matrix validator.
+*   **Searchable Evaluation Datatable**: Instantly search and filter historical validation predictions by Ticket ID, Priority, or Assigned Team.
+*   **Orchestration Deck**: A mini macOS-style terminal console allowing users to trigger mock data configurations (`generate_data.py`) and model retraining (`train.py`) directly from the UI.
+*   **API Verification Suite**: Built-in automated integration test runner to validate all static files and endpoint schemas.
 
-### Step 1: Clone the Repository
-Open your terminal and run:
+---
+
+## 📁 Repository Structure
+
+```text
+├── src/
+│   ├── static/                  # Glassmorphic Frontend Assets
+│   │   ├── index.html           # Dashboard Layout
+│   │   ├── style.css            # Styling System & Accents
+│   │   └── app.js               # Reactive Elements & Chart.js Configs
+│   ├── generate_data.py         # Synthetic Ticket Data Generator
+│   ├── train.py                 # Random Forest Training & Evaluation Pipeline
+│   ├── main.py                  # FastAPI Backend API Server
+│   └── test_endpoints.py        # Automated Integration Tests
+├── .gitignore                   # Excludes datasets, logs, and caches
+├── README.md                    # Setup & Usage Documentation
+└── requirements.txt             # Project Library Dependencies
+```
+
+---
+
+## 🛠️ Step-by-Step Setup Guide
+
+Follow these simple steps to install, train, and launch the application locally.
+
+### Prerequisites
+Make sure you have **Python 3.10+** and **Git** installed on your system.
+
+### 1. Clone the Repository
+Open your terminal or command prompt and run:
 ```bash
 git clone https://github.com/devesh1905/sla-breach-predictor.git
 cd sla-breach-predictor
 ```
 
-### Step 2: Install Dependencies
-Ensure you have Python 3.10+ installed, then install the required libraries:
+### 2. Set Up a Virtual Environment (Recommended)
+Create and activate an isolated environment to prevent package version conflicts:
+
+*   **Windows (Command Prompt / PowerShell)**:
+    ```bash
+    python -m venv venv
+    venv\Scripts\activate
+    ```
+*   **macOS / Linux**:
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate
+    ```
+
+### 3. Install Dependencies
+Install all required libraries (Pandas, Scikit-learn, Numpy, FastAPI, Uvicorn, Joblib) using pip:
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 3: Generate Mock Data
-Generate the synthetic dataset of IT support tickets (`data/ticket_data.csv`):
-```bash
-python src/generate_data.py
-```
-
-### Step 4: Train the ML Model
-Train the Random Forest classifier and export the model metrics JSON and Tableau CSVs:
+### 4. Initialize Data & Train the Model
+Before running the server, you need to generate the synthetic ticket dataset and train the machine learning classifier:
 ```bash
 python src/train.py
 ```
+*(This will automatically run `generate_data.py` to create `data/ticket_data.csv`, train a Random Forest model, save it under `models/random_forest_model.pkl`, and output performance stats!)*
 
-### Step 5: Launch the Server
+### 5. Launch the Web Dashboard
 Start the FastAPI server:
 ```bash
 python src/main.py
 ```
 
----
-
-## Access the Dashboard
-Once the server is running, open your web browser and navigate to:
+### 6. Access the Dashboard
+Open your favorite web browser and go to:
 👉 **[http://localhost:8000](http://localhost:8000)**
 
 ---
 
-## File Structure
-```text
-sla-breach-predictor/
-│
-├── data/                       # [Git Ignored] Generated mock datasets
-├── models/                     # [Git Ignored] Trained joblib models & metrics
-├── outputs/                    # [Git Ignored] Tableau/CSV visualization files
-│
-├── src/                        # Application source code
-│   ├── static/                 # Frontend assets
-│   │   ├── index.html          # Glassmorphic HTML landing page
-│   │   ├── style.css           # Premium dark-theme stylesheet
-│   │   └── app.js              # Interactive UI event handlers & charts
-│   │
-│   ├── generate_data.py        # Dataset generation pipeline
-│   ├── train.py                # Model training & metrics export pipeline
-│   ├── main.py                 # FastAPI application server
-│   └── test_endpoints.py       # Automated integration test suite
-│
-├── .gitignore                  # Git rules to exclude cache and large datasets
-└── requirements.txt            # Python dependencies (Pandas, Scikit-learn, FastAPI, etc.)
-```
-
----
-
-## Verification
-You can run the automated endpoint integration tests to verify the entire system's functionality:
+## 🧪 Running Automated Tests
+To verify that all backend routes, static files, and ML prediction payloads are operating correctly, run the integration test suite:
 ```bash
 python src/test_endpoints.py
 ```
+*(You will see all endpoints return `PASSED` successfully!)*
