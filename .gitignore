@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Large datasets and generated model binaries
+data/ticket_data.csv
+models/random_forest_model.pkl
+models/metrics.json
+outputs/tableau_predictions.csv
+outputs/tableau_feature_importance.csv
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

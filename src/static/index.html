@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLA Breach Predictor - Premium Operational Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>SLA BREACH <span>PREDICTOR</span></h1>
+                    <p class="tagline">Enterprise ML Ops Service Reliability Engine</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <span class="indicator-dot status-active" id="model-status-dot"></span>
+                    <span class="indicator-label" id="model-status-label">Model: Ready</span>
+                </div>
+                <button class="btn btn-secondary btn-icon" id="btn-refresh-data" title="Refresh Dashboard Data">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                    Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Side: KPI Row & Real-time Predictor -->
+            <div class="col-left">
+                <!-- KPI Section -->
+                <section class="kpi-grid">
+                    <div class="kpi-card" id="kpi-accuracy">
+                        <div class="kpi-icon">🎯</div>
+                        <div class="kpi-content">
+                            <h3>Model Accuracy</h3>
+                            <div class="kpi-value" id="val-accuracy">--%</div>
+                            <p class="kpi-trend">Balanced Classifier</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card" id="kpi-precision">
+                        <div class="kpi-icon">⚡</div>
+                        <div class="kpi-content">
+                            <h3>Model Precision</h3>
+                            <div class="kpi-value" id="val-precision">--%</div>
+                            <p class="kpi-trend">Minimized False Alarms</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card" id="kpi-recall">
+                        <div class="kpi-icon">🔍</div>
+                        <div class="kpi-content">
+                            <h3>Model Recall</h3>
+                            <div class="kpi-value" id="val-recall">--%</div>
+                            <p class="kpi-trend">Breach Detection Power</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interactive Predictor Form Panel -->
+                <section class="panel panel-glowing" id="panel-predictor">
+                    <div class="panel-header">
+                        <div class="panel-title-wrapper">
+                            <span class="panel-badge neon-cyan-bg">LIVE</span>
+                            <h2>Predict Ticket Breach Risk</h2>
+                        </div>
+                        <p class="panel-subtitle">Evaluate risk profile and predicted resolution outcome for active IT service tickets.</p>
+                    </div>
+                    <div class="panel-body">
+                        <form id="predictor-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="input-priority">Ticket Priority</label>
+                                    <select id="input-priority" required>
+                                        <option value="Low">Low - standard support</option>
+                                        <option value="Medium" selected>Medium - normal response</option>
+                                        <option value="High">High - fast track</option>
+                                        <option value="Critical">Critical - emergency issue</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-team">Assigned Team</label>
+                                    <select id="input-team" required>
+                                        <option value="Network">Network Operations</option>
+                                        <option value="Application" selected>Application Engineering</option>
+                                        <option value="Hardware">Hardware Operations</option>
+                                        <option value="Cloud">Cloud Infrastructure</option>
+                                        <option value="Database">Database Services</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <div class="label-with-value">
+                                        <label for="input-breach-rate">Team Historical Breach Rate</label>
+                                        <span class="badge-value" id="val-breach-rate">28.0%</span>
+                                    </div>
+                                    <input type="range" id="input-breach-rate" min="0" max="100" value="28" step="1">
+                                    <div class="range-labels">
+                                        <span>0%</span>
+                                        <span>50%</span>
+                                        <span>100%</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="label-with-value">
+                                        <label for="input-age">Ticket Age (Hours)</label>
+                                        <span class="badge-value" id="val-age">24 hrs</span>
+                                    </div>
+                                    <input type="range" id="input-age" min="1" max="120" value="24" step="1">
+                                    <div class="range-labels">
+                                        <span>1 hr</span>
+                                        <span>60 hrs</span>
+                                        <span>120 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="btn-predict">
+                                <span class="btn-text">ANALYZE BREACH PROBABILITY</span>
+                                <span class="btn-loader hidden"></span>
+                            </button>
+                        </form>
+
+                        <!-- Prediction Outcome Card (Hidden on load, shown after predicting) -->
+                        <div class="prediction-result hidden" id="prediction-result">
+                            <div class="result-left">
+                                <div class="risk-gauge">
+                                    <svg viewBox="0 0 100 100" class="gauge-svg">
+                                        <circle cx="50" cy="50" r="42" class="gauge-track"></circle>
+                                        <circle cx="50" cy="50" r="42" class="gauge-fill" id="result-gauge-fill"></circle>
+                                    </svg>
+                                    <div class="gauge-center">
+                                        <span class="gauge-percentage" id="result-prob">--%</span>
+                                        <span class="gauge-label">Breach Risk</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-right">
+                                <div class="result-badge-container">
+                                    <span class="risk-badge" id="result-risk-level">MEDIUM</span>
+                                </div>
+                                <h3 class="result-title" id="result-title">SLA Breach Unlikely</h3>
+                                <p class="result-desc" id="result-desc">The predictive model suggests this ticket will close within the defined SLA timeline under standard operations.</p>
+                                <div class="result-meta">
+                                    <span class="meta-item" id="result-decision">
+                                        <span class="meta-dot"></span>
+                                        Outcome: On-Time
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Side: Model Visualizations & Charts -->
+            <div class="col-right">
+                <!-- Visual Insights Section -->
+                <section class="panel" id="panel-charts">
+                    <div class="panel-header header-tabs">
+                        <h2>Model Explainability & Visual Insights</h2>
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="tab-feature">Feature Importance</button>
+                            <button class="tab-btn" data-tab="tab-confusion">Confusion Matrix</button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <!-- Feature Importance Tab -->
+                        <div class="tab-content" id="tab-feature">
+                            <div class="chart-container">
+                                <canvas id="chart-feature-importance"></canvas>
+                            </div>
+                            <p class="chart-caption">
+                                * Scores indicate which ticket attributes carry the highest relative weight in determining SLA breach outcomes inside the Random Forest classifier.
+                            </p>
+                        </div>
+
+                        <!-- Confusion Matrix Tab -->
+                        <div class="tab-content hidden" id="tab-confusion">
+                            <div class="confusion-matrix-wrapper">
+                                <div class="matrix-grid">
+                                    <div class="matrix-cell label-corner"></div>
+                                    <div class="matrix-cell col-label">Predicted ON-TIME</div>
+                                    <div class="matrix-cell col-label">Predicted BREACHED</div>
+                                    
+                                    <div class="matrix-cell row-label">Actual ON-TIME</div>
+                                    <div class="matrix-cell value-cell true-negative" id="cm-tn">
+                                        <span class="cm-value">--</span>
+                                        <span class="cm-percent" id="cm-tn-pct">--</span>
+                                        <span class="cm-label">True Negative (Correct)</span>
+                                    </div>
+                                    <div class="matrix-cell value-cell false-positive" id="cm-fp">
+                                        <span class="cm-value">--</span>
+                                        <span class="cm-percent" id="cm-fp-pct">--</span>
+                                        <span class="cm-label">False Positive (False Alarm)</span>
+                                    </div>
+
+                                    <div class="matrix-cell row-label">Actual BREACHED</div>
+                                    <div class="matrix-cell value-cell false-negative" id="cm-fn">
+                                        <span class="cm-value">--</span>
+                                        <span class="cm-percent" id="cm-fn-pct">--</span>
+                                        <span class="cm-label">False Negative (Missed)</span>
+                                    </div>
+                                    <div class="matrix-cell value-cell true-positive" id="cm-tp">
+                                        <span class="cm-value">--</span>
+                                        <span class="cm-percent" id="cm-tp-pct">--</span>
+                                        <span class="cm-label">True Positive (Correct)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="chart-caption text-center">
+                                Out of 1,100 test dataset evaluation rows split automatically during validation.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pipeline Control Deck -->
+                <section class="panel" id="panel-pipeline">
+                    <div class="panel-header">
+                        <h2>Pipeline Management & Automation Deck</h2>
+                        <p class="panel-subtitle">Regenerate mock data configurations or trigger complete model training with Scikit-learn.</p>
+                    </div>
+                    <div class="panel-body">
+                        <div class="pipeline-status-bar">
+                            <div class="pipeline-kpi">
+                                <span class="kpi-mini-label">Pipeline Status</span>
+                                <span class="kpi-mini-value neon-cyan" id="pipeline-status-text">Idle</span>
+                            </div>
+                            <div class="pipeline-kpi">
+                                <span class="kpi-mini-label">Active Training Dataset</span>
+                                <span class="kpi-mini-value" id="pipeline-dataset-text">5,500 Tickets</span>
+                            </div>
+                        </div>
+                        
+                        <div class="pipeline-actions">
+                            <button class="btn btn-secondary flex-1" id="btn-generate-data">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="margin-r"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                Regenerate Mock Data
+                            </button>
+                            <button class="btn btn-primary flex-1 btn-glowing" id="btn-train-model">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="margin-r"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                Retrain Model Pipeline
+                            </button>
+                        </div>
+
+                        <!-- Mini terminal console -->
+                        <div class="console-box">
+                            <div class="console-header">
+                                <div class="console-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <div class="console-title">Pipeline Output Logs</div>
+                            </div>
+                            <pre class="console-body" id="console-logs">System initialized. Waiting for pipeline action...</pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Bottom Row: Historical Predictions Datatable -->
+        <section class="panel margin-t" id="panel-datatable">
+            <div class="panel-header search-header">
+                <div class="header-left">
+                    <h2>Historical Model Predictions & Evaluation Data</h2>
+                    <p class="panel-subtitle">Displaying a representative validation set of model outputs vs. true historical outcomes.</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="search-predictions" placeholder="Search by Ticket ID, priority or team...">
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body table-responsive">
+                <table class="data-table" id="predictions-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Priority</th>
+                            <th>Assigned Team</th>
+                            <th class="text-right">Historical Breach Rate</th>
+                            <th class="text-right">Ticket Age (Hours)</th>
+                            <th class="text-center">Actual SLA Outcome</th>
+                            <th class="text-right">Breach Probability</th>
+                            <th class="text-center">Model Prediction</th>
+                            <th class="text-center">Prediction Match</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Dynamically filled -->
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">Loading historical prediction dataset...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 SLA Breach Predictor. Powered by FastAPI, Scikit-learn, and Interactive Analytics.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+</body>
+</html>
