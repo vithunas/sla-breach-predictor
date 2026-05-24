@@ -44,7 +44,7 @@ Make sure you have **Python 3.10+** and **Git** installed on your system.
 ### 1. Clone the Repository
 Open your terminal or command prompt and run:
 ```bash
-git clone https://github.com/devesh1905/sla-breach-predictor.git
+git clone https://github.com/vithunas/sla-breach-predictor.git
 cd sla-breach-predictor
 ```
 
